@@ -139,16 +139,16 @@ export function Board(): JSX.Element {
         const payload = { projectName, exportsRoot, frames: inputs }
         if (kind === 'board') {
           const res = await window.sbr.exportBoard(payload)
-          toast(res.ok ? 'Board exported — revealed in Finder.' : `Export failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
+          toast(res.ok ? 'Board exported — revealed in the file browser.' : `Export failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
         } else if (kind === 'animatic') {
           const res = await window.sbr.exportAnimatic(payload, { burnLabel: true, audioPath: audioAbsPath() })
-          toast(res.ok ? 'Animatic exported — revealed in Finder.' : `Animatic failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
+          toast(res.ok ? 'Animatic exported — revealed in the file browser.' : `Animatic failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
         } else if (kind === 'pdf') {
           const res = await window.sbr.exportPdf(payload)
-          toast(res.ok ? 'PDF exported — revealed in Finder.' : `PDF failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
+          toast(res.ok ? 'PDF exported — revealed in the file browser.' : `PDF failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
         } else {
           const res = await window.sbr.exportShotlist(payload)
-          toast(res.ok ? 'Shot list exported — revealed in Finder.' : `Shot list failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
+          toast(res.ok ? 'Shot list exported — revealed in the file browser.' : `Shot list failed: ${res.error ?? ''}`, res.ok ? 'success' : 'error')
         }
       } finally {
         setExporting(false)

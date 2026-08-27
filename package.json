@@ -15,7 +15,8 @@
     "lint": "eslint src tests --ext .ts,.tsx",
     "smoke": "npm run build && playwright test tests/e2e/smoke.spec.ts",
     "e2e": "npm run build && playwright test",
-    "package": "npm run build && electron-builder --mac --config electron-builder.yml"
+    "package": "npm run build && electron-builder --mac --config electron-builder.yml",
+    "package:win": "npm run build && electron-builder --win --config electron-builder.yml"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.110.0",
