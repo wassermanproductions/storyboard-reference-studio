@@ -45,8 +45,8 @@ test.beforeAll(async () => {
   clipPath = makeTestClip(smokeDir)
   app = await electron.launch({
     args: ['out/main/index.js'],
-    // No ANTHROPIC_API_KEY → describe must return a friendly error, not crash.
-    env: { ...process.env, SBR_SMOKE_DIR: smokeDir, ANTHROPIC_API_KEY: '' }
+    // No provider credentials → describe must return a friendly error, not crash.
+    env: { ...process.env, SBR_SMOKE_DIR: smokeDir, ANTHROPIC_API_KEY: '', OPENAI_API_KEY: '' }
   })
   page = await app.firstWindow()
   await page.waitForLoadState('domcontentloaded')
